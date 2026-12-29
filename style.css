@@ -1,0 +1,342 @@
+/*
+Theme Name: Mojave WP
+Description: Personal publishing with an interactive ASCII desert and three color palettes.
+Author: Alex Medick
+Version: 1.0.0
+License: GNU General Public License v2 or later
+*/
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0d100a;
+  color: #eaeada;
+  font:
+    16px/1.7 Menlo,
+    monospace;
+  --accent: #adbe78;
+  --muted: #979e83;
+}
+main {
+  width: min(740px, 89vw);
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6vh 0;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font:
+    12px Menlo,
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+strong,
+a {
+  color: var(--accent);
+}
+strong {
+  font-size: 15px;
+}
+time {
+  color: #d7d9bb;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+#scene {
+  display: block;
+  margin: 28px 0 34px;
+  position: relative;
+  width: 100%;
+}
+canvas {
+  width: 100%;
+  display: block;
+}
+#scene span {
+  position: absolute;
+  right: 0;
+  top: 102%;
+  font-size: 11px;
+  color: var(--accent);
+  opacity: 0;
+}
+#scene:hover span,
+#scene:focus-visible span {
+  opacity: 1;
+}
+h1 {
+  font: 600 clamp(48px, 10vw, 90px)/1 Arial;
+  letter-spacing: -0.077em;
+  margin: 0 0 22px;
+}
+i {
+  display: inline-block;
+  width: 0.32em;
+  height: 0.72em;
+  background: #798e48;
+  margin-left: 0.13em;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+p {
+  margin: 0 0 15px;
+  max-width: 61ch;
+  color: #c5c7b5;
+}
+footer {
+  border-top: 1px solid #343b26;
+  margin-top: 22px;
+  padding-top: 23px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+nav {
+  display: flex;
+  gap: 22px;
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#tone {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+#tone:before {
+  content: "";
+  background: var(--accent);
+  width: 9px;
+  height: 9px;
+}
+@media (max-width: 560px) {
+  body {
+    font-size: 14px;
+  }
+  header,
+  footer {
+    font-size: 11px;
+  }
+  nav {
+    gap: 14px;
+  }
+  #scene {
+    margin: 38px 0 32px;
+  }
+  #scene span {
+    opacity: 1;
+  }
+  main {
+    padding: 36px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  i {
+    animation: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+section,
+article,
+aside {
+  margin: 22px 0 10px;
+}
+h2,
+.small,
+#back,
+output {
+  font:
+    12px/1.6 Menlo,
+    monospace;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+h2 {
+  margin: 0;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.bar,
+.row,
+form {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.bar {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.row {
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff19;
+  color: inherit;
+  font-size: 15px;
+}
+.row b {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 400;
+}
+.row:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+aside p {
+  font-size: 14px;
+  margin: 8px 0 14px;
+}
+form {
+  gap: 0;
+  max-width: 510px;
+}
+input,
+form button {
+  font:
+    14px Menlo,
+    monospace;
+  padding: 14px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+}
+input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  color: inherit;
+  border-color: #ffffff42;
+}
+form button {
+  background: var(--accent);
+  color: #10150d;
+}
+output {
+  display: block;
+  margin-top: 8px;
+  letter-spacing: 0;
+}
+article {
+  max-width: 650px;
+}
+article h1 {
+  font-size: clamp(36px, 6vw, 62px);
+  letter-spacing: -0.05em;
+  line-height: 1.07;
+  margin: 22px 0 32px;
+}
+article p {
+  font:
+    21px/1.65 Georgia,
+    serif;
+  margin-bottom: 20px;
+  color: #dedfce;
+}
+#back {
+  margin: 40px 0 12px;
+  color: var(--accent);
+}
+@media (max-width: 540px) {
+  .row {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .row .small {
+    font-size: 10px;
+  }
+  form button,
+  input {
+    padding: 12px 9px;
+    font-size: 13px;
+  }
+  input {
+    font-size: 16px;
+  }
+}
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+article {
+  overflow-wrap: anywhere;
+}
+article a {
+  text-decoration: underline;
+}
+article h2 {
+  font: 600 28px Arial;
+  text-transform: none;
+  letter-spacing: normal;
+}
+article strong {
+  font-size: inherit;
+  color: inherit;
+}
+main {
+  margin-inline: auto;
+}
+#scene canvas {
+  width: 100%;
+}
+.navigation {
+  margin: 30px auto;
+}
+.nav-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.row span {
+  white-space: nowrap;
+}
+pre {
+  overflow: auto;
+}
+
+.identity h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+footer nav {
+  flex-wrap: wrap;
+}
+header {
+  gap: 1em;
+  flex-wrap: wrap;
+}
+footer ul {
+  display: flex;
+  gap: 1em;
+  list-style: none;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
