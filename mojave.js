@@ -1,5 +1,5 @@
 (() => {
-  const $ = (s) => document.querySelector("main " + s),
+  const $ = (s) => document.querySelector(".mojave-shell " + s),
     canvas = $("#scene canvas") || document.createElement("canvas"),
     ctx = canvas.getContext("2d"),
     sky = document.createElement("canvas");
@@ -35,6 +35,7 @@
         "#c5edc3",
       ],
     ];
+  if (!ctx || !g || !$("#tone")) return;
   let mode = 0,
     p,
     seed,
@@ -49,8 +50,8 @@
     p = palettes[mode];
     document.body.style.background = p[1];
     document.body.style.setProperty("--accent", p[5]);
-    if ($("#intro i")) $("#intro i").style.background = p[4];
-    $("#tone").textContent = p[0];
+    if ($("#intro .mojave-cursor")) $("#intro .mojave-cursor").style.background = p[4];
+    $("#tone").textContent = typeof mojaveWpLabels !== "undefined" ? mojaveWpLabels.palettes[mode] : p[0];
     g.fillStyle = p[1];
     g.fillRect(0, 0, 1440, 420);
     g.font = "16px Menlo,monospace";

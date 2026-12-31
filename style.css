@@ -2,7 +2,15 @@
 Theme Name: Mojave WP
 Description: Personal publishing with an interactive ASCII desert and three color palettes.
 Author: Alex Medick
-Version: 1.0.0
+Version: 1.1.0
+Requires at least: 6.7
+Tested up to: 7.2
+Requires PHP: 7.4
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: mojave-wp
+Theme URI: https://github.com/ajmedick/mojave-wp
+Author URI: https://alexmedick.com/
+Tags: blog, one-column, custom-menu, featured-images, threaded-comments, translation-ready
 License: GNU General Public License v2 or later
 */
 * {
@@ -18,7 +26,7 @@ body {
   --accent: #adbe78;
   --muted: #979e83;
 }
-main {
+ .mojave-shell {
   width: min(740px, 89vw);
   margin: auto;
   min-height: 100svh;
@@ -27,8 +35,8 @@ main {
   justify-content: center;
   padding: 6vh 0;
 }
-header,
-footer {
+.mojave-header,
+.mojave-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -83,7 +91,7 @@ h1 {
   letter-spacing: -0.077em;
   margin: 0 0 22px;
 }
-i {
+.mojave-cursor {
   display: inline-block;
   width: 0.32em;
   height: 0.72em;
@@ -101,7 +109,7 @@ p {
   max-width: 61ch;
   color: #c5c7b5;
 }
-footer {
+.mojave-footer {
   border-top: 1px solid #343b26;
   margin-top: 22px;
   padding-top: 23px;
@@ -135,8 +143,8 @@ a:hover {
   body {
     font-size: 14px;
   }
-  header,
-  footer {
+  .mojave-header,
+  .mojave-footer {
     font-size: 11px;
   }
   nav {
@@ -148,12 +156,12 @@ a:hover {
   #scene span {
     opacity: 1;
   }
-  main {
+   .mojave-shell {
     padding: 36px 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  i {
+  .mojave-cursor {
     animation: none;
   }
 }
@@ -300,7 +308,7 @@ article strong {
   font-size: inherit;
   color: inherit;
 }
-main {
+ .mojave-shell {
   margin-inline: auto;
 }
 #scene canvas {
@@ -325,14 +333,14 @@ pre {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-footer nav {
+.mojave-footer nav {
   flex-wrap: wrap;
 }
-header {
+.mojave-header {
   gap: 1em;
   flex-wrap: wrap;
 }
-footer ul {
+.mojave-footer ul {
   display: flex;
   gap: 1em;
   list-style: none;
@@ -340,3 +348,43 @@ footer ul {
   padding: 0;
   margin: 0;
 }
+
+#content {min-width:0;outline:none;}
+#content:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.screen-reader-text {border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;white-space:nowrap}
+.screen-reader-text:focus {clip:auto;clip-path:none;height:auto;width:auto;margin:0;padding:12px;background:#0d100a;color:#eaeada;position:fixed;top:12px;left:12px;z-index:100000}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.identity{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
+.identity h1{margin:0;font-size:clamp(27px,10.4vw,90px)}
+#portrait{width:clamp(60px,14vw,100px);height:clamp(60px,14vw,100px);min-width:0;overflow:hidden;border-radius:50%;flex:0 0 clamp(60px,14vw,100px);outline:1px solid #adbe7840}
+#portrait img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;filter:grayscale(1);transition:filter .35s ease}
+#portrait:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#portrait[aria-pressed=true] img{filter:grayscale(0)}
+@media(hover:hover){#portrait:hover img{filter:grayscale(0)}}
+@media(prefers-reduced-motion:reduce){#portrait img{transition:none}}
+.mojave-mark {font-size:15px;font-weight:bold}
+.mojave-post-row {max-width:none;margin:0}
+.row .row-title {white-space:normal;overflow-wrap:anywhere}
+.entry-excerpt p {font:inherit;font-size:14px;margin:10px 0 18px}
+.listing-title {font:600 24px/1.3 Arial;letter-spacing:normal;margin:0;overflow-wrap:anywhere}
+.entry-meta {font-size:12px;margin:15px 0}
+.entry-content table {border-collapse:collapse;max-width:100%}
+.entry-content td,.entry-content th {border:1px solid var(--muted);padding:.5em}
+.entry-content img,.wp-caption {max-width:100%;height:auto}
+.wp-caption-text,.gallery-caption {font-size:12px}
+.alignleft {float:left;margin:0 1em 1em 0}
+.alignright {float:right;margin:0 0 1em 1em}
+.aligncenter {display:block;margin-inline:auto}
+.alignwide,.alignfull {max-width:100%}
+.entry-content:after {content:"";display:block;clear:both}
+.bypostauthor {border-inline-start:2px solid var(--accent);padding-inline-start:12px}
+.sticky .row-title {font-weight:bold}
+.comment-form,.post-password-form {display:block;max-width:none}
+.comment-form label {display:block}
+.comment-form input:not([type=checkbox]):not([type=submit]),.comment-form textarea {display:block;width:100%;background:transparent;color:inherit;border:1px solid var(--muted);padding:10px;font:inherit}
+input[type=submit] {cursor:pointer;background:var(--accent);color:#10150d}
+.comment-list {padding-inline-start:24px;overflow-wrap:anywhere}
+.comment-list .children {padding-inline-start:18px}
+.comment-list img {vertical-align:middle}
+.mojave-header time {font-variant-numeric:tabular-nums}
+@media(max-width:560px){.entry-content p{font-size:18px}}

@@ -17,8 +17,8 @@ Upload the theme ZIP under Appearance → Themes → Add Theme → Upload Theme.
 - Under Settings → General, set your site title, tagline and time zone. The title is the large homepage heading.
 - Under Appearance → Customize → Site Identity, set your introduction, location, portrait and newsletter signup URL. Leave optional fields empty to hide them. The introduction defaults to your tagline.
 - Use Appearance → Menus to assign links to Footer links.
-- Publish posts to populate Writing. The homepage shows three recent public posts. Assign a posts page under Settings → Reading for a paginated archive.
-- The theme replaces the front page layout. Existing static homepage blocks are not shown. Other pages and articles render their WordPress content.
+- Publish posts to populate Writing. The posts homepage follows the Reading settings; a static homepage displays its page content and three recent posts if a posts page is assigned.
+- The theme adds the desert and introduction to the front page while preserving static homepage blocks. Other pages and articles render their WordPress content.
 - Use the WordPress site icon and your preferred SEO settings for sharing images.
 
 The portrait starts in grayscale. Hover or use the button to reveal color. The scene respects reduced motion. Edit mojave.js to change the landscape or palettes and style.css for typography.
